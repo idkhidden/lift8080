@@ -6,4 +6,4 @@ A C++ Intel 8080 lifter that translates i8080 machine code into LLVM IR.
 
 ## 
 
-LLM was used during the making.
+LLM was used to assist during the making.
