@@ -749,7 +749,7 @@ private:
 
         ir.SetInsertPoint(entry);
         for (unsigned int index = 0; index < state.size(); ++index) {
-            statealloca[index] = ir.CreateAlloca(state[index], nullptr, "state.slot");
+            statealloca[index] = ir.CreateAlloca(state[index], nullptr, "state.alloca");
             auto* input = ir.CreateStructGEP(statetype, statearg, index);
             ir.CreateStore(ir.CreateLoad(state[index], input), statealloca[index]);
         }
