@@ -748,14 +748,16 @@ private:
         exit = llvm::BasicBlock::Create(llvmcontext, "exit", function);
 
         ir.SetInsertPoint(entry);
-        for (unsigned int index = 0; index < state.size(); ++index) {
+        for (unsigned int index = 0; index < state.size(); ++index) 
+        {
             statealloca[index] = ir.CreateAlloca(state[index], nullptr, "state.alloca");
             auto* input = ir.CreateStructGEP(statetype, statearg, index);
             ir.CreateStore(ir.CreateLoad(state[index], input), statealloca[index]);
         }
 
         ir.SetInsertPoint(exit);
-        for (unsigned int index = 0; index < state.size(); ++index) {
+        for (unsigned int index = 0; index < state.size(); ++index) 
+        {
             auto* output = ir.CreateStructGEP(statetype, statearg, index);
             ir.CreateStore(loadstate(index), output);
         }
